@@ -3,6 +3,7 @@
   "version": "0.4.1",
   "private": true,
   "type": "module",
+  "main": ".opencode/plugins/preflight-skills.js",
   "license": "MIT",
   "scripts": { "test": "node --test 'tests/*.test.mjs'" }
 }
