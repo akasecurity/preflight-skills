@@ -5,6 +5,8 @@ versions follow semver.
 
 ## [Unreleased]
 
+## [0.4.2] — 2026-12-22
+
 ### Security
 - The Claude seats are read-only whatever your default permission mode is. They were started with
   `--allowedTools Read Grep Glob`, which approves those tools but leaves the others available. Seats now
@@ -15,6 +17,7 @@ versions follow semver.
 - The install on OpenCode 1.x loads the skills. `package.json` named no entry point, so OpenCode downloaded
   the package but never loaded the plugin. OpenCode 2.x expects a different plugin format and is not
   supported yet; the README says so.
+- The `preflight` command runs when it is started through a symlink, as Homebrew installs it.
 
 ### Changed
 - Capability tiers are named `fast` / `balanced` / `extra` (older `cheap` / `standard` / `most-capable`
