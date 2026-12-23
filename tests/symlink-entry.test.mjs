@@ -26,3 +26,13 @@ test("e2e: runs the CLI body when invoked through a symlinked repo path", async 
   // usage-error branch of parseArgs before anything touches git or a model seat.
   await assert.rejects(run("node", [script, "review"]), (e) => e.code === 2 && /usage:/.test(e.stderr));
 });
+
+test("e2e: research.mjs runs its CLI body when invoked through a symlinked repo path", async () => {
+  const linkDir = mkdtempSync(join(tmpdir(), "symlinkrepo-"));
+  const link = join(linkDir, "repo-link");
+  symlinkSync(repoRoot, link);
+  const script = join(link, "scripts", "research.mjs");
+
+  // No arguments hits the usage-error branch before any engine is detected or started.
+  await assert.rejects(run("node", [script]), (e) => e.code === 2 && /usage: research\.mjs/.test(e.stderr));
+});

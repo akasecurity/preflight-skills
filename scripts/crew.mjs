@@ -720,16 +720,16 @@ export async function main(argv = process.argv.slice(2)) {
 // module's import.meta.url, but process.argv[1] stays whatever path was actually invoked (a
 // symlinked ~/.claude, macOS's /var -> /private/var, ...). Compare realpaths instead so the CLI
 // still runs when invoked through a symlink.
-function isMainModule() {
+export function isMainModule(moduleUrl) {
   if (!process.argv[1]) return false;
   try {
-    return realpathSync(process.argv[1]) === realpathSync(fileURLToPath(import.meta.url));
+    return realpathSync(process.argv[1]) === realpathSync(fileURLToPath(moduleUrl));
   } catch {
     return false;
   }
 }
 
-if (isMainModule()) {
+if (isMainModule(import.meta.url)) {
   // Detached seats sit in their own process groups, so a terminal Ctrl-C never reaches them.
   // Forward the signal: reap every live seat's group, then exit with the conventional code.
   for (const [sig, code] of [["SIGINT", 130], ["SIGTERM", 143]]) {
