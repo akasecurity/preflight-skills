@@ -97,9 +97,12 @@ export function bindingFor(family, tune, role, timeoutSec) {
     // A tier name resolves to the CLI alias; anything else is an explicit model, passed through.
     const tier = canonicalTier(tune) ?? (tune ? undefined : CLAUDE_ROLE_TIER[role] ?? "extra");
     const model = tier ? CLAUDE_TIER_ALIAS[tier] : tune;
+    // --tools is what makes the seat read-only: --allowedTools only pre-approves and leaves the
+    // other tools available. --strict-mcp-config keeps MCP tools out, and --setting-sources user
+    // keeps the reviewed repository's own settings, hooks included, from applying to the seat.
     return {
-      family, tune: model, packetVia: "stdin", readOnly: "allowed-tools (Read/Grep/Glob)",
-      argv: ["claude", "-p", "--model", model, "--allowedTools", "Read", "Grep", "Glob"],
+      family, tune: model, packetVia: "stdin", readOnly: "tools (Read/Grep/Glob only)",
+      argv: ["claude", "-p", "--model", model, "--tools", "Read,Grep,Glob", "--allowedTools", "Read,Grep,Glob", "--strict-mcp-config", "--setting-sources", "user"],
     };
   }
   if (family === "openai") {

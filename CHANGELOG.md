@@ -5,6 +5,12 @@ versions follow semver.
 
 ## [Unreleased]
 
+### Security
+- The Claude seats are read-only whatever your default permission mode is. They were started with
+  `--allowedTools Read Grep Glob`, which approves those tools but leaves the others available. Seats now
+  get only `Read`, `Grep` and `Glob`, no MCP servers, and neither the settings nor the `CLAUDE.md` of the repository under
+  review. `Read` deny rules that should apply to the seats belong in your user settings.
+
 ### Changed
 - Capability tiers are named `fast` / `balanced` / `extra` (older `cheap` / `standard` / `most-capable`
   stay accepted as aliases). claude tiers resolve to the CLI aliases `haiku` / `sonnet` / `opus`; an

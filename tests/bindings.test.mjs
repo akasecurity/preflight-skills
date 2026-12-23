@@ -4,7 +4,7 @@ import { bindingFor, normalizeOpenaiTune, FAMILIES, AGY_TOOL_NOTE } from "../scr
 
 test("claude binding: read-only tools, stdin packet, role-default models", () => {
   const recall = bindingFor("claude", undefined, "recall", 600);
-  assert.deepEqual(recall.argv, ["claude", "-p", "--model", "opus", "--allowedTools", "Read", "Grep", "Glob"]);
+  assert.deepEqual(recall.argv, ["claude", "-p", "--model", "opus", "--tools", "Read,Grep,Glob", "--allowedTools", "Read,Grep,Glob", "--strict-mcp-config", "--setting-sources", "user"]);
   assert.equal(recall.packetVia, "stdin");
   assert.equal(bindingFor("claude", undefined, "precision", 600).tune, "sonnet");
   assert.equal(bindingFor("claude", "haiku", "recall", 600).tune, "haiku");
@@ -65,7 +65,7 @@ test("family-to-binary map", () => {
 
 test("every family binding carries family + readOnly for telemetry", () => {
   const expected = {
-    claude: "allowed-tools (Read/Grep/Glob)",
+    claude: "tools (Read/Grep/Glob only)",
     openai: "sandbox read-only",
     google: "sandbox (terminal restrictions — not strict read-only)",
   };
