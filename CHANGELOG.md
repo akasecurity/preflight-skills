@@ -11,6 +11,11 @@ versions follow semver.
   get only `Read`, `Grep` and `Glob`, no MCP servers, and neither the settings nor the `CLAUDE.md` of the repository under
   review. `Read` deny rules that should apply to the seats belong in your user settings.
 
+### Fixed
+- The install on OpenCode 1.x loads the skills. `package.json` named no entry point, so OpenCode downloaded
+  the package but never loaded the plugin. OpenCode 2.x expects a different plugin format and is not
+  supported yet; the README says so.
+
 ### Changed
 - Capability tiers are named `fast` / `balanced` / `extra` (older `cheap` / `standard` / `most-capable`
   stay accepted as aliases). claude tiers resolve to the CLI aliases `haiku` / `sonnet` / `opus`; an
