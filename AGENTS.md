@@ -72,7 +72,8 @@ None of them update on their own.
 
 ## Workflow
 
-CI scans for secrets only (gitleaks), and there is no branch protection, so the suite is the gate. Run it before pushing to `main`:
+CI scans for secrets (gitleaks) and runs the suite on Linux and macOS for every pull request. There is no branch
+protection, so check both before a merge. To run the suite yourself:
 
 ```bash
 bun run test        # wraps node --test 'tests/*.test.mjs'
