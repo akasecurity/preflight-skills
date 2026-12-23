@@ -1,34 +1,43 @@
 /**
  * preflight-skills plugin for OpenCode.ai
  *
- * Registers this repo's skills directory via OpenCode's config hook so
- * crew-review and crew-consult are discoverable without manual symlinks.
+ * Makes this repo's skills discoverable without manual symlinks or config edits. The skills are
+ * opt-in, triggered by their own descriptions, so the plugin registers them and does nothing else.
  *
- * Unlike superpowers (whose plugin also injects a bootstrap skill into every
- * session's first message), preflight-skills has no always-on skill to
- * force-load: crew-review and crew-consult are opt-in, triggered by their own
- * descriptions, and invoked explicitly. So this plugin only does discovery
- * registration — the minimal installable subset for OpenCode.
+ * One default export serves both major versions: OpenCode 1.x calls `server()`, 2.x calls `setup()`.
  */
 
+import { readdirSync, readFileSync } from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const skillsDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../skills');
 
-export const PreflightSkillsPlugin = async () => {
-  const preflightSkillsDir = path.resolve(__dirname, '../../skills');
+// The frontmatter of these skills is one `key: value` per line.
+function readSkill(id) {
+  const file = path.join(skillsDir, id, 'SKILL.md');
+  const [, frontmatter, content] = readFileSync(file, 'utf8').match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/);
+  const field = (key) => frontmatter.match(new RegExp(`^${key}: *(.+)$`, 'm'))[1].trim();
+  return { id, name: field('name'), description: field('description'), path: file, content };
+}
 
-  return {
-    // Inject skills path into live config so OpenCode discovers the
-    // crew-review / crew-consult skills without manual symlinks or config
-    // file edits.
+export default {
+  id: 'preflight-skills',
+
+  // OpenCode 1.x: add the skills folder to the live config.
+  server: async () => ({
     config: async (config) => {
       config.skills = config.skills || {};
       config.skills.paths = config.skills.paths || [];
-      if (!config.skills.paths.includes(preflightSkillsDir)) {
-        config.skills.paths.push(preflightSkillsDir);
-      }
+      if (!config.skills.paths.includes(skillsDir)) config.skills.paths.push(skillsDir);
     },
-  };
+  }),
+
+  // OpenCode 2.x: a plugin cannot add a skills folder there, so add each skill.
+  setup: async (ctx) => {
+    const skills = readdirSync(skillsDir, { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => readSkill(e.name));
+    await ctx.skill.transform((editor) => {
+      for (const skill of skills) editor.add(skill);
+    });
+  },
 };

@@ -2,12 +2,19 @@
 
 ## Prerequisites
 
-- [OpenCode.ai](https://opencode.ai) 1.x installed. OpenCode 2.x expects a different plugin format and does
-  not load this plugin yet.
+- [OpenCode.ai](https://opencode.ai) installed, 1.18 or later, or 2.x.
 
 ## Installation
 
-Add preflight-skills to the `plugin` array in your `opencode.json` (global or project-level):
+Add preflight-skills to your `opencode.json` (global or project-level). OpenCode 2.x calls the array `plugins`:
+
+```json
+{
+  "plugins": ["preflight-skills@git+https://github.com/akasecurity/preflight-skills.git"]
+}
+```
+
+OpenCode 1.x calls it `plugin`:
 
 ```json
 {
@@ -39,7 +46,7 @@ OpenCode installs preflight-skills through a git-backed package spec. Some OpenC
 versions pin that resolved git dependency in a lockfile or cache, so a restart may not pick up the
 newest commit. If updates do not appear, clear OpenCode's package cache or reinstall the plugin.
 
-To pin a specific version (0.4.2 or later; earlier versions do not load):
+To pin a specific version (on 1.x, 0.4.2 or later; 2.x needs a version after 0.4.2):
 
 ```json
 {
@@ -51,8 +58,8 @@ To pin a specific version (0.4.2 or later; earlier versions do not load):
 
 ### Plugin not loading
 
-1. Check logs: `opencode run --print-logs "hello" 2>&1 | grep -i preflight`
-2. Verify the plugin line in your `opencode.json`
+1. Check logs: `opencode run --print-logs "hello" 2>&1 | grep -i preflight` (on 2.x add `--standalone`)
+2. Verify the plugin line in your `opencode.json`, and its key: `plugins` on 2.x, `plugin` on 1.x
 3. Make sure you're running a recent version of OpenCode
 
 ### Skills not found
