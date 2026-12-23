@@ -5,6 +5,10 @@ versions follow semver.
 
 ## [Unreleased]
 
+### Fixed
+- `research.mjs` runs when its path goes through a symlink, such as a symlinked config folder. Before, it
+  printed nothing and exited 0, so `secure-research` got no result.
+
 ## [0.4.2] — 2026-12-22
 
 ### Security

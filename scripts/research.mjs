@@ -4,11 +4,10 @@
 // on PATH and a self-hosted SearXNG, and prints the researchers' cited briefs as JSON. It does
 // no scoping, gap-checking or synthesis. The calling session model does those (see
 // skills/secure-research/SKILL.md), so the engine stays the same in every harness.
-import { pathToFileURL } from "node:url";
 import { readFileSync, accessSync, statSync, mkdtempSync, rmSync, constants as fsConstants } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, delimiter } from "node:path";
-import { runSeat, extractJson, reapAllSeats } from "./crew.mjs";
+import { runSeat, extractJson, reapAllSeats, isMainModule } from "./crew.mjs";
 
 export const USAGE = `usage: research.mjs engines
        research.mjs run --plan <plan.json> [--engines e1,e2|all] [--mode rotate|all] [--breadth <n>] [--sensitive] [--timeout <sec>] [--concurrency <n>]
@@ -441,7 +440,7 @@ export async function main(argv = process.argv.slice(2), env = process.env) {
   return out.briefs.some((b) => b.ok) ? 0 : 1;
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+if (isMainModule(import.meta.url)) {
   for (const [sig, code] of [["SIGINT", 130], ["SIGTERM", 143]]) {
     process.once(sig, () => { reapAllSeats(); process.exit(code); });
   }
