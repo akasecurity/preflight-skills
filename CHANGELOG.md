@@ -17,7 +17,8 @@ versions follow semver.
 - The install on OpenCode 1.x loads the skills. `package.json` named no entry point, so OpenCode downloaded
   the package but never loaded the plugin. OpenCode 2.x expects a different plugin format and is not
   supported yet; the README says so.
-- The `preflight` command runs when it is started through a symlink, as Homebrew installs it.
+- `crew.mjs` runs when its path goes through a symlink, such as a symlinked config folder. Before, it
+  printed nothing. Homebrew installs were not affected.
 
 ### Changed
 - Capability tiers are named `fast` / `balanced` / `extra` (older `cheap` / `standard` / `most-capable`
