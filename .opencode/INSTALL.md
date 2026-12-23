@@ -62,9 +62,9 @@ To pin a specific version (0.4.2 or later; earlier versions do not load):
 
 ### Tool mapping
 
-Both skills speak in one action: run `node scripts/crew.mjs <review|consult> …` via a shell tool
-and report its output. On OpenCode that resolves to the `bash` tool. Nothing else needs mapping —
-neither skill asks questions, dispatches subagents, or tracks todos.
+`crew-review`, `crew-consult`, `biascheck` and `secure-research` run a script with `node` via a shell
+tool. On OpenCode that is the `bash` tool. The other skills run no script; `multiplechoice` asks you
+questions.
 
 ## Getting Help
 
