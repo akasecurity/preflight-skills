@@ -276,7 +276,7 @@ never edits vendored code.
 - **Codex** (maintainer-tested) — via its plugin manifest dir (`.codex-plugin/`).
 - **Gemini / Antigravity** (maintainer-tested) — via `gemini-extension.json` / `GEMINI.md`.
 - **Others** (community-tested, mirrored from superpowers' manifest shapes) — OpenCode
-  1.x (`.opencode/`; 2.x does not load the plugin yet), Cursor (`.cursor-plugin/`), Kimi (`.kimi-plugin/`), Pi (`.pi/`).
+  1.x and 2.x (`.opencode/`), Cursor (`.cursor-plugin/`), Kimi (`.kimi-plugin/`), Pi (`.pi/`).
 - **Any harness, manually** — clone the repo and point your harness at `skills/`; each skill is a
   self-contained `SKILL.md` that resolves `scripts/crew.mjs` relative to its own base directory.
 

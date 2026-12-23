@@ -5,6 +5,10 @@ versions follow semver.
 
 ## [Unreleased]
 
+### Added
+- The plugin loads on OpenCode 2.x too. Its default export carries `server()` for 1.x and `setup()` for 2.x.
+  The named export `PreflightSkillsPlugin` is gone; OpenCode reads the default export.
+
 ### Fixed
 - `research.mjs` runs when its path goes through a symlink, such as a symlinked config folder. Before, it
   printed nothing and exited 0, so `secure-research` got no result.
