@@ -155,9 +155,12 @@ install pointers for `claude`, `codex`, and `agy`, and exits `1`.
 
 | family | CLI | packet delivery | read-only profile | status |
 |---|---|---|---|---|
-| claude | `claude` | stdin | `--allowedTools Read Grep Glob` | live-verified 2026-07-08 |
+| claude | `claude` | stdin | `--tools Read,Grep,Glob`, no MCP servers, no project settings | live-verified 2026-12-22 |
 | openai | `codex` | stdin | `--sandbox read-only` | live-verified 2026-07-09 |
 | google | `agy` | inline `-p` argument (agy takes the prompt as an argument; while the seat runs, the process list shows it to other local users) | `agy --sandbox` = terminal restrictions, not strict read-only — the report notes this whenever a google seat runs | live-verified 2026-07-08 |
+
+Claude seats use your user settings, not the project's, and do not load the project's `CLAUDE.md`. Put any
+`Read` deny rules you want applied to them in your user settings.
 
 `--print-timeout` is pinned to the run's `--timeout` for the google seat.
 
