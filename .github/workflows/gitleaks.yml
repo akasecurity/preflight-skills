@@ -1,5 +1,5 @@
 # Leak scan of the full git history: gitleaks default secret rules plus this repo's .gitleaks.toml
-# (tailnet hostnames, Tailscale ACL tags, personal email, local model name). A hit fails the job.
+# (personal email). A hit fails the job.
 #
 # Runs the pinned gitleaks release binary directly. gitleaks/gitleaks-action is not used: it needs a
 # GITLEAKS_LICENSE key for repos owned by an organization.
